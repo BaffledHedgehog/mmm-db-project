@@ -1,0 +1,18 @@
+{
+  "report_pages": 18,
+  "empty_pages": 0,
+  "diagrams": [
+    {
+      "src": "conceptual.svg",
+      "loaded": true
+    },
+    {
+      "src": "logical.svg",
+      "loaded": true
+    }
+  ],
+  "diagram_pdf_pages": {
+    "conceptual": 1,
+    "logical": 1
+  }
+}

@@ -1,0 +1,13 @@
+node_modules/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+config.yaml
+cookie*
+*credentials*.json
+for_server/
+*.log

@@ -1,0 +1,1141 @@
+{
+  "columns": [
+    {
+      "table_name": "assembly_line",
+      "column_name": "line_no",
+      "data_type": "integer",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "assembly_line",
+      "column_name": "line_name",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "bill_of_material",
+      "column_name": "model_code",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "bill_of_material",
+      "column_name": "material_code",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "bill_of_material",
+      "column_name": "qty_per_unit",
+      "data_type": "numeric",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "customer_order",
+      "column_name": "order_no",
+      "data_type": "integer",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "customer_order",
+      "column_name": "retailer_id",
+      "data_type": "integer",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "customer_order",
+      "column_name": "registered_on",
+      "data_type": "date",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "customer_order",
+      "column_name": "salesperson_id",
+      "data_type": "integer",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "customer_order",
+      "column_name": "source_kind",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "customer_order",
+      "column_name": "delivery_address",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "fault_type",
+      "column_name": "fault_code",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "fault_type",
+      "column_name": "fault_name",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "inventory_receipt",
+      "column_name": "model_code",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "inventory_receipt",
+      "column_name": "serial_no",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "inventory_receipt",
+      "column_name": "received_on",
+      "data_type": "date",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "inventory_receipt",
+      "column_name": "warehouse_location",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "material",
+      "column_name": "material_code",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "material",
+      "column_name": "material_name",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "material",
+      "column_name": "unit",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "material",
+      "column_name": "reorder_point",
+      "data_type": "numeric",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "material_movement",
+      "column_name": "movement_id",
+      "data_type": "integer",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "material_movement",
+      "column_name": "material_code",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "material_movement",
+      "column_name": "moved_on",
+      "data_type": "date",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "material_movement",
+      "column_name": "signed_qty",
+      "data_type": "numeric",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "material_movement",
+      "column_name": "reason",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "material_movement",
+      "column_name": "plan_date",
+      "data_type": "date",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "material_movement",
+      "column_name": "line_no",
+      "data_type": "integer",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "order_item",
+      "column_name": "order_no",
+      "data_type": "integer",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "order_item",
+      "column_name": "line_no",
+      "data_type": "integer",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "order_item",
+      "column_name": "model_code",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "order_item",
+      "column_name": "ordered_qty",
+      "data_type": "integer",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "order_item",
+      "column_name": "unit_price",
+      "data_type": "numeric",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "primary_user",
+      "column_name": "child_id",
+      "data_type": "integer",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "primary_user",
+      "column_name": "child_name",
+      "data_type": "text",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "primary_user",
+      "column_name": "birth_date",
+      "data_type": "date",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "primary_user",
+      "column_name": "sex",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "product_model",
+      "column_name": "model_code",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "product_model",
+      "column_name": "model_name",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "product_model",
+      "column_name": "catalog_price",
+      "data_type": "numeric",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "product_model",
+      "column_name": "catalog_flg",
+      "data_type": "boolean",
+      "is_nullable": "NO",
+      "column_default": "true"
+    },
+    {
+      "table_name": "product_registration",
+      "column_name": "model_code",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "product_registration",
+      "column_name": "serial_no",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "product_registration",
+      "column_name": "owner_id",
+      "data_type": "integer",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "product_registration",
+      "column_name": "child_id",
+      "data_type": "integer",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "product_registration",
+      "column_name": "retailer_id",
+      "data_type": "integer",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "product_registration",
+      "column_name": "purchased_on",
+      "data_type": "date",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "product_registration",
+      "column_name": "registered_on",
+      "data_type": "date",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "product_registration",
+      "column_name": "primary_user_age",
+      "data_type": "smallint",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "product_registration",
+      "column_name": "relationship",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "product_test",
+      "column_name": "test_id",
+      "data_type": "integer",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "product_test",
+      "column_name": "model_code",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "product_test",
+      "column_name": "serial_no",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "product_test",
+      "column_name": "performed_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "product_test",
+      "column_name": "location",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "product_test",
+      "column_name": "test_type_code",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "product_test",
+      "column_name": "description",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "product_test",
+      "column_name": "result",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "product_test",
+      "column_name": "tester_kind",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "product_test",
+      "column_name": "child_id",
+      "data_type": "integer",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "production_plan",
+      "column_name": "plan_date",
+      "data_type": "date",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "production_plan",
+      "column_name": "line_no",
+      "data_type": "integer",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "production_plan",
+      "column_name": "model_code",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "production_plan",
+      "column_name": "planned_qty",
+      "data_type": "integer",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "registered_owner",
+      "column_name": "owner_id",
+      "data_type": "integer",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "registered_owner",
+      "column_name": "first_name",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "registered_owner",
+      "column_name": "last_name",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "registered_owner",
+      "column_name": "street_address",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "registered_owner",
+      "column_name": "city",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "registered_owner",
+      "column_name": "state_code",
+      "data_type": "text",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "registered_owner",
+      "column_name": "postal_code",
+      "data_type": "text",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "registered_owner",
+      "column_name": "phone",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "registered_owner",
+      "column_name": "email",
+      "data_type": "text",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "registration_answer",
+      "column_name": "model_code",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "registration_answer",
+      "column_name": "serial_no",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "registration_answer",
+      "column_name": "option_code",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "registration_answer",
+      "column_name": "detail",
+      "data_type": "text",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "retailer",
+      "column_name": "retailer_id",
+      "data_type": "integer",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "retailer",
+      "column_name": "retailer_name",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "retailer",
+      "column_name": "street_address",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "retailer",
+      "column_name": "city",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "retailer",
+      "column_name": "state_code",
+      "data_type": "text",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "retailer",
+      "column_name": "postal_code",
+      "data_type": "text",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "retailer",
+      "column_name": "phone",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "retailer",
+      "column_name": "fax",
+      "data_type": "text",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "retailer",
+      "column_name": "contact_first_name",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "retailer",
+      "column_name": "contact_last_name",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "salesperson",
+      "column_name": "salesperson_id",
+      "data_type": "integer",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "salesperson",
+      "column_name": "full_name",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "salesperson",
+      "column_name": "territory",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "service_center",
+      "column_name": "center_id",
+      "data_type": "integer",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "service_center",
+      "column_name": "center_name",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "service_center",
+      "column_name": "address",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "service_center",
+      "column_name": "phone",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "shipment",
+      "column_name": "shipment_no",
+      "data_type": "integer",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "shipment",
+      "column_name": "order_no",
+      "data_type": "integer",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "shipment",
+      "column_name": "shipped_on",
+      "data_type": "date",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "shipment_unit",
+      "column_name": "model_code",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "shipment_unit",
+      "column_name": "serial_no",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "shipment_unit",
+      "column_name": "shipment_no",
+      "data_type": "integer",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "shipment_unit",
+      "column_name": "order_no",
+      "data_type": "integer",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "shipment_unit",
+      "column_name": "line_no",
+      "data_type": "integer",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "support_ticket",
+      "column_name": "ticket_id",
+      "data_type": "integer",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "support_ticket",
+      "column_name": "model_code",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "support_ticket",
+      "column_name": "serial_no",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "support_ticket",
+      "column_name": "reported_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "support_ticket",
+      "column_name": "caller_first_name",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "support_ticket",
+      "column_name": "caller_last_name",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "support_ticket",
+      "column_name": "caller_phone",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "support_ticket",
+      "column_name": "caller_address",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "support_ticket",
+      "column_name": "fault_code",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "support_ticket",
+      "column_name": "description",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "support_ticket",
+      "column_name": "resolution_kind",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "support_ticket",
+      "column_name": "center_id",
+      "data_type": "integer",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "survey_option",
+      "column_name": "option_code",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "survey_option",
+      "column_name": "option_group",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "survey_option",
+      "column_name": "option_name",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "test_type",
+      "column_name": "test_type_code",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "test_type",
+      "column_name": "test_type_name",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "vehicle_unit",
+      "column_name": "model_code",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "vehicle_unit",
+      "column_name": "serial_no",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "vehicle_unit",
+      "column_name": "manufactured_on",
+      "data_type": "date",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "vehicle_unit",
+      "column_name": "prototype_flg",
+      "data_type": "boolean",
+      "is_nullable": "NO",
+      "column_default": "false"
+    }
+  ],
+  "pk": [
+    {
+      "table_name": "assembly_line",
+      "column_name": "line_no"
+    },
+    {
+      "table_name": "bill_of_material",
+      "column_name": "model_code"
+    },
+    {
+      "table_name": "bill_of_material",
+      "column_name": "material_code"
+    },
+    {
+      "table_name": "customer_order",
+      "column_name": "order_no"
+    },
+    {
+      "table_name": "fault_type",
+      "column_name": "fault_code"
+    },
+    {
+      "table_name": "inventory_receipt",
+      "column_name": "model_code"
+    },
+    {
+      "table_name": "inventory_receipt",
+      "column_name": "serial_no"
+    },
+    {
+      "table_name": "material",
+      "column_name": "material_code"
+    },
+    {
+      "table_name": "material_movement",
+      "column_name": "movement_id"
+    },
+    {
+      "table_name": "order_item",
+      "column_name": "order_no"
+    },
+    {
+      "table_name": "order_item",
+      "column_name": "line_no"
+    },
+    {
+      "table_name": "primary_user",
+      "column_name": "child_id"
+    },
+    {
+      "table_name": "product_model",
+      "column_name": "model_code"
+    },
+    {
+      "table_name": "product_registration",
+      "column_name": "model_code"
+    },
+    {
+      "table_name": "product_registration",
+      "column_name": "serial_no"
+    },
+    {
+      "table_name": "product_test",
+      "column_name": "test_id"
+    },
+    {
+      "table_name": "production_plan",
+      "column_name": "plan_date"
+    },
+    {
+      "table_name": "production_plan",
+      "column_name": "line_no"
+    },
+    {
+      "table_name": "registered_owner",
+      "column_name": "owner_id"
+    },
+    {
+      "table_name": "registration_answer",
+      "column_name": "model_code"
+    },
+    {
+      "table_name": "registration_answer",
+      "column_name": "serial_no"
+    },
+    {
+      "table_name": "registration_answer",
+      "column_name": "option_code"
+    },
+    {
+      "table_name": "retailer",
+      "column_name": "retailer_id"
+    },
+    {
+      "table_name": "salesperson",
+      "column_name": "salesperson_id"
+    },
+    {
+      "table_name": "service_center",
+      "column_name": "center_id"
+    },
+    {
+      "table_name": "shipment",
+      "column_name": "shipment_no"
+    },
+    {
+      "table_name": "shipment_unit",
+      "column_name": "model_code"
+    },
+    {
+      "table_name": "shipment_unit",
+      "column_name": "serial_no"
+    },
+    {
+      "table_name": "support_ticket",
+      "column_name": "ticket_id"
+    },
+    {
+      "table_name": "survey_option",
+      "column_name": "option_code"
+    },
+    {
+      "table_name": "test_type",
+      "column_name": "test_type_code"
+    },
+    {
+      "table_name": "vehicle_unit",
+      "column_name": "model_code"
+    },
+    {
+      "table_name": "vehicle_unit",
+      "column_name": "serial_no"
+    }
+  ],
+  "fks": [
+    {
+      "child": "bill_of_material",
+      "parent": "material",
+      "definition": "FOREIGN KEY (material_code) REFERENCES material(material_code)"
+    },
+    {
+      "child": "bill_of_material",
+      "parent": "product_model",
+      "definition": "FOREIGN KEY (model_code) REFERENCES product_model(model_code)"
+    },
+    {
+      "child": "customer_order",
+      "parent": "retailer",
+      "definition": "FOREIGN KEY (retailer_id) REFERENCES retailer(retailer_id)"
+    },
+    {
+      "child": "customer_order",
+      "parent": "salesperson",
+      "definition": "FOREIGN KEY (salesperson_id) REFERENCES salesperson(salesperson_id)"
+    },
+    {
+      "child": "inventory_receipt",
+      "parent": "vehicle_unit",
+      "definition": "FOREIGN KEY (model_code, serial_no) REFERENCES vehicle_unit(model_code, serial_no)"
+    },
+    {
+      "child": "material_movement",
+      "parent": "material",
+      "definition": "FOREIGN KEY (material_code) REFERENCES material(material_code)"
+    },
+    {
+      "child": "material_movement",
+      "parent": "production_plan",
+      "definition": "FOREIGN KEY (plan_date, line_no) REFERENCES production_plan(plan_date, line_no)"
+    },
+    {
+      "child": "order_item",
+      "parent": "customer_order",
+      "definition": "FOREIGN KEY (order_no) REFERENCES customer_order(order_no)"
+    },
+    {
+      "child": "order_item",
+      "parent": "product_model",
+      "definition": "FOREIGN KEY (model_code) REFERENCES product_model(model_code)"
+    },
+    {
+      "child": "product_registration",
+      "parent": "primary_user",
+      "definition": "FOREIGN KEY (child_id) REFERENCES primary_user(child_id)"
+    },
+    {
+      "child": "product_registration",
+      "parent": "registered_owner",
+      "definition": "FOREIGN KEY (owner_id) REFERENCES registered_owner(owner_id)"
+    },
+    {
+      "child": "product_registration",
+      "parent": "retailer",
+      "definition": "FOREIGN KEY (retailer_id) REFERENCES retailer(retailer_id)"
+    },
+    {
+      "child": "product_registration",
+      "parent": "vehicle_unit",
+      "definition": "FOREIGN KEY (model_code, serial_no) REFERENCES vehicle_unit(model_code, serial_no)"
+    },
+    {
+      "child": "product_test",
+      "parent": "primary_user",
+      "definition": "FOREIGN KEY (child_id) REFERENCES primary_user(child_id)"
+    },
+    {
+      "child": "product_test",
+      "parent": "test_type",
+      "definition": "FOREIGN KEY (test_type_code) REFERENCES test_type(test_type_code)"
+    },
+    {
+      "child": "product_test",
+      "parent": "vehicle_unit",
+      "definition": "FOREIGN KEY (model_code, serial_no) REFERENCES vehicle_unit(model_code, serial_no)"
+    },
+    {
+      "child": "production_plan",
+      "parent": "assembly_line",
+      "definition": "FOREIGN KEY (line_no) REFERENCES assembly_line(line_no)"
+    },
+    {
+      "child": "production_plan",
+      "parent": "product_model",
+      "definition": "FOREIGN KEY (model_code) REFERENCES product_model(model_code)"
+    },
+    {
+      "child": "registration_answer",
+      "parent": "product_registration",
+      "definition": "FOREIGN KEY (model_code, serial_no) REFERENCES product_registration(model_code, serial_no)"
+    },
+    {
+      "child": "registration_answer",
+      "parent": "survey_option",
+      "definition": "FOREIGN KEY (option_code) REFERENCES survey_option(option_code)"
+    },
+    {
+      "child": "shipment",
+      "parent": "customer_order",
+      "definition": "FOREIGN KEY (order_no) REFERENCES customer_order(order_no)"
+    },
+    {
+      "child": "shipment_unit",
+      "parent": "inventory_receipt",
+      "definition": "FOREIGN KEY (model_code, serial_no) REFERENCES inventory_receipt(model_code, serial_no)"
+    },
+    {
+      "child": "shipment_unit",
+      "parent": "order_item",
+      "definition": "FOREIGN KEY (order_no, line_no, model_code) REFERENCES order_item(order_no, line_no, model_code)"
+    },
+    {
+      "child": "shipment_unit",
+      "parent": "shipment",
+      "definition": "FOREIGN KEY (shipment_no, order_no) REFERENCES shipment(shipment_no, order_no)"
+    },
+    {
+      "child": "support_ticket",
+      "parent": "fault_type",
+      "definition": "FOREIGN KEY (fault_code) REFERENCES fault_type(fault_code)"
+    },
+    {
+      "child": "support_ticket",
+      "parent": "service_center",
+      "definition": "FOREIGN KEY (center_id) REFERENCES service_center(center_id)"
+    },
+    {
+      "child": "support_ticket",
+      "parent": "vehicle_unit",
+      "definition": "FOREIGN KEY (model_code, serial_no) REFERENCES vehicle_unit(model_code, serial_no)"
+    },
+    {
+      "child": "vehicle_unit",
+      "parent": "product_model",
+      "definition": "FOREIGN KEY (model_code) REFERENCES product_model(model_code)"
+    }
+  ]
+}

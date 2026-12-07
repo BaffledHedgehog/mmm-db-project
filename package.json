@@ -1,0 +1,16 @@
+{
+  "name": "mmm-db-project",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mighty-Mite Motors database design coursework: PostgreSQL schema, data, ER diagrams and reports",
+  "type": "module",
+  "scripts": {
+    "test": "node run_mmm.mjs",
+    "report:build": "python build_mmm_report.py",
+    "report:render": "python render_report.py"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "0.5.13",
+    "@viz-js/viz": "3.31.0"
+  }
+}

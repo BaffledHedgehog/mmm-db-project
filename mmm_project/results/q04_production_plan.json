@@ -1,0 +1,14 @@
+[
+  {
+    "model_code": "001",
+    "total_plan": "25",
+    "max_daily_plan": 10,
+    "peak_dates": "2026-12-01, 2026-12-03"
+  },
+  {
+    "model_code": "002",
+    "total_plan": "8",
+    "max_daily_plan": 8,
+    "peak_dates": "2026-12-02"
+  }
+]

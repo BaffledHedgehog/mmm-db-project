@@ -1,0 +1,17 @@
+[
+  {
+    "model_code": "001",
+    "model_name": "MMM Trail — вездеход",
+    "quantity_on_hand": 5
+  },
+  {
+    "model_code": "002",
+    "model_name": "MMM Sprint — автомобиль",
+    "quantity_on_hand": 3
+  },
+  {
+    "model_code": "003",
+    "model_name": "MMM Rail — поезд",
+    "quantity_on_hand": 0
+  }
+]
