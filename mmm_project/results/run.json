@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-07",
+  "date": "2026-12-14",
   "engine": "PGlite 0.5.13",
   "postgres_version": "PostgreSQL 18.6 (PGlite 0.5.13) on wasm32-unknown-emscripten, compiled by emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 6.0.5 (1db513782be24469589d7cb8a1f1834e9a33f271), 32-bit",
   "remote_execution": false,
@@ -7,37 +7,28 @@
     "stock": [
       {
         "model_code": "001",
-        "model_name": "MMM Trail — вездеход",
-        "quantity_on_hand": 8
+        "model_name": "Вездеход",
+        "stock_qty": 8
       },
       {
         "model_code": "002",
-        "model_name": "MMM Sprint — автомобиль",
-        "quantity_on_hand": 3
+        "model_name": "Автомобиль",
+        "stock_qty": 3
       },
       {
         "model_code": "003",
-        "model_name": "MMM Rail — поезд",
-        "quantity_on_hand": 0
-      },
-      {
-        "model_code": "004",
-        "model_name": "MMM Future — опытная модель",
-        "quantity_on_hand": 0
+        "model_name": "Поезд",
+        "stock_qty": 0
       }
     ],
     "fulfillment": [
       {
-        "order_no": 7001,
-        "line_no": 1,
         "model_code": "001",
         "ordered_qty": 10,
         "shipped_qty": 2,
         "remaining_qty": 8
       },
       {
-        "order_no": 7001,
-        "line_no": 2,
         "model_code": "002",
         "ordered_qty": 4,
         "shipped_qty": 0,
@@ -48,7 +39,7 @@
       {
         "order_no": 7001,
         "outstanding_lines": 2,
-        "outstanding_units": 12
+        "outstanding_units": "12"
       }
     ]
   },
@@ -56,37 +47,28 @@
     "stock": [
       {
         "model_code": "001",
-        "model_name": "MMM Trail — вездеход",
-        "quantity_on_hand": 5
+        "model_name": "Вездеход",
+        "stock_qty": 5
       },
       {
         "model_code": "002",
-        "model_name": "MMM Sprint — автомобиль",
-        "quantity_on_hand": 3
+        "model_name": "Автомобиль",
+        "stock_qty": 3
       },
       {
         "model_code": "003",
-        "model_name": "MMM Rail — поезд",
-        "quantity_on_hand": 0
-      },
-      {
-        "model_code": "004",
-        "model_name": "MMM Future — опытная модель",
-        "quantity_on_hand": 0
+        "model_name": "Поезд",
+        "stock_qty": 0
       }
     ],
     "fulfillment": [
       {
-        "order_no": 7001,
-        "line_no": 1,
         "model_code": "001",
         "ordered_qty": 10,
         "shipped_qty": 5,
         "remaining_qty": 5
       },
       {
-        "order_no": 7001,
-        "line_no": 2,
         "model_code": "002",
         "ordered_qty": 4,
         "shipped_qty": 0,
@@ -97,56 +79,56 @@
       {
         "order_no": 7001,
         "outstanding_lines": 2,
-        "outstanding_units": 9
+        "outstanding_units": "9"
       }
     ]
   },
   "queries": {
     "q01_material_stock.sql": {
-      "query": "SELECT material_code, material_name, quantity_on_hand, unit\nFROM mmm_local.material_stock\nORDER BY material_code;\n",
+      "query": "SELECT material_code, material_name, stock_qty, unit\nFROM mmm_local.material\nORDER BY material_code;\n",
       "rows": [
         {
           "material_code": "BAT",
           "material_name": "Аккумулятор",
-          "quantity_on_hand": "26.000",
+          "stock_qty": "26.00",
           "unit": "шт"
         },
         {
           "material_code": "POL",
           "material_name": "Полимер",
-          "quantity_on_hand": "90.000",
+          "stock_qty": "90.00",
           "unit": "кг"
         },
         {
           "material_code": "WIRE",
           "material_name": "Провод",
-          "quantity_on_hand": "188.000",
+          "stock_qty": "188.00",
           "unit": "м"
         }
       ]
     },
     "q02_finished_stock.sql": {
-      "query": "SELECT p.model_code,p.model_name,s.quantity_on_hand\nFROM mmm_local.product_model p\nJOIN mmm_local.finished_stock s USING(model_code)\nWHERE p.catalog_flg\nORDER BY p.model_code;\n",
+      "query": "SELECT m.model_code, m.model_name, COUNT(v.serial_no) AS stock_qty\nFROM mmm_local.product_model m\nLEFT JOIN mmm_local.vehicle v\n    ON v.model_code = m.model_code AND v.in_stock = true\nWHERE m.in_catalog = true\nGROUP BY m.model_code, m.model_name\nORDER BY m.model_code;\n",
       "rows": [
         {
           "model_code": "001",
-          "model_name": "MMM Trail — вездеход",
-          "quantity_on_hand": 5
+          "model_name": "Вездеход",
+          "stock_qty": 5
         },
         {
           "model_code": "002",
-          "model_name": "MMM Sprint — автомобиль",
-          "quantity_on_hand": 3
+          "model_name": "Автомобиль",
+          "stock_qty": 3
         },
         {
           "model_code": "003",
-          "model_name": "MMM Rail — поезд",
-          "quantity_on_hand": 0
+          "model_name": "Поезд",
+          "stock_qty": 0
         }
       ]
     },
     "q03_daily_orders.sql": {
-      "query": "SELECT i.model_code,SUM(i.ordered_qty) AS ordered_qty\nFROM mmm_local.customer_order o\nJOIN mmm_local.order_item i USING(order_no)\nWHERE o.registered_on=DATE '2026-12-01'\nGROUP BY i.model_code\nORDER BY i.model_code;\n",
+      "query": "SELECT i.model_code,SUM(i.quantity) AS ordered_qty\nFROM mmm_local.customer_order o\nJOIN mmm_local.order_item i USING(order_no)\nWHERE o.registered_on=DATE '2026-12-01'\nGROUP BY i.model_code\nORDER BY i.model_code;\n",
       "rows": [
         {
           "model_code": "001",
@@ -159,278 +141,132 @@
       ]
     },
     "q04_production_plan.sql": {
-      "query": "WITH daily AS (\n    SELECT model_code,plan_date,SUM(planned_qty) AS daily_qty\n    FROM mmm_local.production_plan\n    WHERE plan_date BETWEEN DATE '2026-12-01' AND DATE '2026-12-03'\n    GROUP BY model_code,plan_date\n), ranked AS (\n    SELECT *,MAX(daily_qty) OVER(PARTITION BY model_code) AS max_daily_qty\n    FROM daily\n)\nSELECT model_code,SUM(daily_qty) AS total_plan,MAX(max_daily_qty) AS max_daily_plan,\n       string_agg(to_char(plan_date,'YYYY-MM-DD'),', ' ORDER BY plan_date)\n           FILTER(WHERE daily_qty=max_daily_qty) AS peak_dates\nFROM ranked\nGROUP BY model_code\nORDER BY model_code;\n",
+      "query": "WITH daily AS (\n    SELECT model_code, plan_date, SUM(planned_qty) AS daily_qty\n    FROM mmm_local.production_plan\n    WHERE plan_date BETWEEN DATE '2026-12-01' AND DATE '2026-12-03'\n    GROUP BY model_code, plan_date\n), totals AS (\n    SELECT model_code, plan_date, daily_qty,\n           SUM(daily_qty) OVER (PARTITION BY model_code) AS total_plan,\n           MAX(daily_qty) OVER (PARTITION BY model_code) AS max_daily_plan\n    FROM daily\n)\nSELECT model_code, total_plan, max_daily_plan, plan_date AS peak_date\nFROM totals\nWHERE daily_qty = max_daily_plan\nORDER BY model_code, peak_date;\n",
       "rows": [
         {
           "model_code": "001",
           "total_plan": "25",
           "max_daily_plan": 10,
-          "peak_dates": "2026-12-01, 2026-12-03"
+          "peak_date": "2026-12-01T00:00:00.000Z"
+        },
+        {
+          "model_code": "001",
+          "total_plan": "25",
+          "max_daily_plan": 10,
+          "peak_date": "2026-12-03T00:00:00.000Z"
         },
         {
           "model_code": "002",
           "total_plan": "8",
           "max_daily_plan": 8,
-          "peak_dates": "2026-12-02"
+          "peak_date": "2026-12-02T00:00:00.000Z"
         }
       ]
     },
     "q05_partial_shipments.sql": {
-      "query": "WITH batches AS (\n    SELECT order_no,line_no,shipment_no,COUNT(*)::integer AS batch_qty\n    FROM mmm_local.shipment_unit\n    GROUP BY order_no,line_no,shipment_no\n), detail AS (\n    SELECT i.order_no,i.line_no,i.model_code,i.ordered_qty,\n           s.shipped_on,b.shipment_no,COALESCE(b.batch_qty,0) AS batch_qty\n    FROM mmm_local.order_item i\n    LEFT JOIN batches b USING(order_no,line_no)\n    LEFT JOIN mmm_local.shipment s ON s.shipment_no=b.shipment_no\n    WHERE i.order_no=7001\n), progress AS (\n    SELECT *,SUM(batch_qty) OVER (\n        PARTITION BY order_no,line_no\n        ORDER BY shipped_on,shipment_no\n        ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW\n    ) AS shipped_to_date\n    FROM detail\n)\nSELECT order_no,line_no,model_code,ordered_qty,shipped_on,shipment_no,batch_qty,\n       shipped_to_date,ordered_qty-shipped_to_date AS remaining_qty\nFROM progress\nORDER BY line_no,shipped_on NULLS LAST,shipment_no NULLS LAST;\n",
+      "query": "WITH batches AS (\n    SELECT order_no, model_code, shipment_no, COUNT(*) AS batch_qty\n    FROM mmm_local.shipment_vehicle\n    GROUP BY order_no, model_code, shipment_no\n), detail AS (\n    SELECT i.order_no, i.model_code, i.quantity AS ordered_qty,\n           s.shipped_on, b.shipment_no, COALESCE(b.batch_qty,0) AS batch_qty\n    FROM mmm_local.order_item i\n    LEFT JOIN batches b ON b.order_no = i.order_no AND b.model_code = i.model_code\n    LEFT JOIN mmm_local.shipment s ON s.shipment_no = b.shipment_no\n    WHERE i.order_no = 7001\n), progress AS (\n    SELECT *, SUM(batch_qty) OVER (\n        PARTITION BY order_no, model_code\n        ORDER BY shipped_on, shipment_no\n        ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW\n    ) AS shipped_to_date\n    FROM detail\n)\nSELECT order_no, model_code, ordered_qty, shipped_on, shipment_no,\n       batch_qty, shipped_to_date, ordered_qty - shipped_to_date AS remaining_qty\nFROM progress\nORDER BY model_code, shipped_on, shipment_no;\n",
       "rows": [
         {
           "order_no": 7001,
-          "line_no": 1,
           "model_code": "001",
           "ordered_qty": 10,
           "shipped_on": "2026-12-02T00:00:00.000Z",
           "shipment_no": 1001,
           "batch_qty": 2,
-          "shipped_to_date": 2,
-          "remaining_qty": 8
+          "shipped_to_date": "2",
+          "remaining_qty": "8"
         },
         {
           "order_no": 7001,
-          "line_no": 1,
           "model_code": "001",
           "ordered_qty": 10,
           "shipped_on": "2026-12-02T00:00:00.000Z",
           "shipment_no": 1002,
           "batch_qty": 3,
-          "shipped_to_date": 5,
-          "remaining_qty": 5
+          "shipped_to_date": "5",
+          "remaining_qty": "5"
         },
         {
           "order_no": 7001,
-          "line_no": 2,
           "model_code": "002",
           "ordered_qty": 4,
           "shipped_on": null,
           "shipment_no": null,
           "batch_qty": 0,
-          "shipped_to_date": 0,
-          "remaining_qty": 4
+          "shipped_to_date": "0",
+          "remaining_qty": "4"
         }
       ]
     },
     "q06_process_analytics.sql": {
-      "query": "-- How many order lines still await shipment, and how many units remain?\nSELECT order_no,\n       COUNT(*) FILTER(WHERE remaining_qty > 0) AS outstanding_lines,\n       SUM(remaining_qty) AS outstanding_units\nFROM mmm_local.order_fulfillment\nWHERE order_no=7001\nGROUP BY order_no;\n",
+      "query": "WITH balance AS (\n    SELECT i.order_no, i.model_code, i.quantity - COUNT(s.serial_no) AS remaining_qty\n    FROM mmm_local.order_item i\n    LEFT JOIN mmm_local.shipment_vehicle s\n        ON s.order_no = i.order_no AND s.model_code = i.model_code\n    WHERE i.order_no = 7001\n    GROUP BY i.order_no, i.model_code, i.quantity\n)\nSELECT order_no, COUNT(*) AS outstanding_lines, SUM(remaining_qty) AS outstanding_units\nFROM balance\nWHERE remaining_qty > 0\nGROUP BY order_no;\n",
       "rows": [
         {
           "order_no": 7001,
           "outstanding_lines": 2,
-          "outstanding_units": 9
-        }
-      ]
-    },
-    "q07_material_purchase_optional.sql": {
-      "query": "-- Optional illustration. Remaining plan from Dec 2 to Dec 3, after the Dec 1 issue.\nWITH need AS (\n    SELECT b.material_code,SUM(p.planned_qty*b.qty_per_unit) AS required_qty\n    FROM mmm_local.production_plan p\n    JOIN mmm_local.bill_of_material b USING(model_code)\n    WHERE p.plan_date BETWEEN DATE '2026-12-02' AND DATE '2026-12-03'\n    GROUP BY b.material_code\n)\nSELECT s.material_code,s.unit,s.quantity_on_hand,\n       COALESCE(n.required_qty,0) AS required_qty,s.reorder_point,\n       GREATEST(COALESCE(n.required_qty,0)+s.reorder_point-s.quantity_on_hand,0) AS purchase_qty\nFROM mmm_local.material_stock s LEFT JOIN need n USING(material_code)\nORDER BY s.material_code;\n",
-      "rows": [
-        {
-          "material_code": "BAT",
-          "unit": "шт",
-          "quantity_on_hand": "26.000",
-          "required_qty": "23.000",
-          "reorder_point": "10.000",
-          "purchase_qty": "7.000"
-        },
-        {
-          "material_code": "POL",
-          "unit": "кг",
-          "quantity_on_hand": "90.000",
-          "required_qty": "53.500",
-          "reorder_point": "20.000",
-          "purchase_qty": "0"
-        },
-        {
-          "material_code": "WIRE",
-          "unit": "м",
-          "quantity_on_hand": "188.000",
-          "required_qty": "61.000",
-          "reorder_point": "30.000",
-          "purchase_qty": "0"
+          "outstanding_units": "9"
         }
       ]
     }
   },
   "checks": [
     {
-      "name": "Before demo: 8 units on stock and 8 unshipped on order line 1",
+      "name": "Before shipment",
       "passed": true
     },
     {
-      "name": "Demo posts 3 serial units and reduces stock from 8 to 5",
+      "name": "After shipment",
       "passed": true
     },
     {
-      "name": "Q1: stock and units for all three materials",
+      "name": "Material balances",
       "passed": true
     },
     {
-      "name": "Q2: every catalog model, including no inventory record",
+      "name": "Catalog includes zero stock",
       "passed": true
     },
     {
-      "name": "Q3: same model in two orders on one day; other day excluded",
+      "name": "Orders on selected day",
       "passed": true
     },
     {
-      "name": "Q4: aggregate lines before daily max, retain ties and inclusive endpoints",
+      "name": "Both peak dates and all lines",
       "passed": true
     },
     {
-      "name": "Q5: same-day shipments ordered by number and zero-shipment line retained",
+      "name": "Two batches and an unshipped model",
       "passed": true
     },
     {
-      "name": "Q5: both shipments have the same date; untouched line has NULL date",
+      "name": "Nine units remain",
       "passed": true
     },
     {
-      "name": "Q6: after demo 2 open lines, 9 units remain instead of 12",
+      "name": "Cannot ship the same vehicle twice",
       "passed": true
     },
     {
-      "name": "Optional procurement: BAT needs seven units to keep target stock",
+      "name": "Cannot ship an unordered model",
       "passed": true
     },
     {
-      "name": "Prototype tests precede sales and need no purchase record",
+      "name": "Stock cannot be negative",
       "passed": true
     },
     {
-      "name": "Owner lookup is available by model and serial",
+      "name": "Order quantity must be positive",
       "passed": true
     },
     {
-      "name": "Prevent overshipment of order line",
+      "name": "Prototype is not finished stock",
       "passed": true
     },
     {
-      "name": "Insufficient stock rolls back header and partial unit inserts",
-      "passed": true
-    },
-    {
-      "name": "Failed shipment leaves no header or units and preserves stock",
-      "passed": true
-    },
-    {
-      "name": "Reject zero quantity",
-      "passed": true
-    },
-    {
-      "name": "Reject negative quantity",
-      "passed": true
-    },
-    {
-      "name": "Reject unknown order line",
-      "passed": true
-    },
-    {
-      "name": "Reject repeat execution of same shipment",
-      "passed": true
-    },
-    {
-      "name": "One serial cannot be shipped twice",
-      "passed": true
-    },
-    {
-      "name": "Serial must match the order model",
-      "passed": true
-    },
-    {
-      "name": "Shipment header and line must belong to the same order",
-      "passed": true
-    },
-    {
-      "name": "Shipment cannot precede receipt or order",
-      "passed": true
-    },
-    {
-      "name": "Material stock cannot become negative",
-      "passed": true
-    },
-    {
-      "name": "Material ledger is append-only",
-      "passed": true
-    },
-    {
-      "name": "Prototype cannot be received as finished goods",
-      "passed": true
-    },
-    {
-      "name": "Prototype cannot be registered as a purchased item",
-      "passed": true
-    },
-    {
-      "name": "A child test must identify the child",
-      "passed": true
-    },
-    {
-      "name": "Unit cannot arrive before manufacture",
-      "passed": true
-    },
-    {
-      "name": "No duplicate model in an order",
-      "passed": true
-    },
-    {
-      "name": "Preserve leading-zero model codes",
-      "passed": true
-    },
-    {
-      "name": "Cannot lower order quantity below shipped quantity",
-      "passed": true
-    },
-    {
-      "name": "Posted shipment header cannot be rewritten",
-      "passed": true
-    },
-    {
-      "name": "Posted receipt cannot be rewritten",
+      "name": "Prototype can be tested before purchase",
       "passed": true
     }
   ],
-  "passed": 34,
-  "table_count": 24,
-  "row_counts": {
-    "assembly_line": 3,
-    "bill_of_material": 9,
-    "customer_order": 3,
-    "fault_type": 2,
-    "inventory_receipt": 13,
-    "material": 3,
-    "material_movement": 6,
-    "order_item": 4,
-    "primary_user": 2,
-    "product_model": 4,
-    "product_registration": 2,
-    "product_test": 2,
-    "production_plan": 7,
-    "registered_owner": 2,
-    "registration_answer": 4,
-    "retailer": 2,
-    "salesperson": 2,
-    "service_center": 1,
-    "shipment": 2,
-    "shipment_unit": 5,
-    "support_ticket": 2,
-    "survey_option": 4,
-    "test_type": 2,
-    "vehicle_unit": 15
-  },
-  "sql_hash_line_endings": "LF",
-  "sql_sha256": {
-    "01_schema.sql": "9af3e85a51857e66d0f4da76de596d39ca3ddea3024a32dbdfc986dc9869a624",
-    "02_seed_before_demo.sql": "a41d12ad4b48e7601b44aaea02a7553b4af8808b4a2456bb4b2786b9f3ddc7a5",
-    "03_demo_second_shipment.sql": "dd10a99da53b48fd135e4f143d92291078d8d5fe945a0f92ca075ff297f49d82",
-    "all_in_one_local.sql": "915f2f834affa6090978c0385edad553824fab7e2c859350611fda79614fbc98",
-    "q01_material_stock.sql": "80806eebdf072d6c947b96f54a372bffa25cafd413876b5d3f6c93d690abee2f",
-    "q02_finished_stock.sql": "91ed1c3cf189b1d1ea649a9a2a2dc552d2ebdeae917f5b9cdfe5d4f2655fd793",
-    "q03_daily_orders.sql": "cfa9a11b3b1caff3ae8f76e696c50ca9dba94b53e39e7c6f6d4fc429b033d4e3",
-    "q04_production_plan.sql": "63c733bba4648a9effdbd1f6834e7854297b7a396d275bfa566089c28de24699",
-    "q05_partial_shipments.sql": "e8b4aec15523b47a0598925b0bfc3f8fd6c4b1ed3d60ebaf8e2b0c4741ec1997",
-    "q06_process_analytics.sql": "0e938d869e2ef93b04b88534b08af915d03ed3769d619c1a068d3fa5758b5a5b",
-    "q07_material_purchase_optional.sql": "7b51b37304756bd89217f801c36162d323aedbafacb5ee9e892b3b0dd19a8af6"
-  }
+  "passed": 14,
+  "table_count": 17
 }

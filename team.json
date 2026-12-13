@@ -1,0 +1,15 @@
+{
+  "name": "AVY-team",
+  "schema": "vaxge_0141",
+  "members": [
+    {"name": "Арсений Колесников", "email": "ar.kolesnikov@innopolis.university", "work": "Модель данных и связи"},
+    {"name": "Владимир Беляев", "email": "v.beliaev@innopolis.university", "work": "Данные и проверка результатов"},
+    {"name": "Ярослав Ляхов", "email": "y.lyakhov@innopolis.university", "work": "Запросы, отгрузка и оформление"}
+  ],
+  "contribution": "Работали вместе, вклад примерно поровну.",
+  "video_url": null,
+  "diagrams": {
+    "conceptual": {"id":"1BLXPeQ3cZV-63glLFvp4vhaE8OPu4_NN","url":"https://drive.google.com/file/d/1BLXPeQ3cZV-63glLFvp4vhaE8OPu4_NN/view?usp=drivesdk","access":"anyone_with_link_writer"},
+    "logical": {"id":"1HRNScFMIRUWvYJiggFqtt7T2Zq4NQaw3","url":"https://drive.google.com/file/d/1HRNScFMIRUWvYJiggFqtt7T2Zq4NQaw3/view?usp=drivesdk","access":"anyone_with_link_writer"}
+  }
+}

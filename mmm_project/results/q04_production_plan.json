@@ -3,12 +3,18 @@
     "model_code": "001",
     "total_plan": "25",
     "max_daily_plan": 10,
-    "peak_dates": "2026-12-01, 2026-12-03"
+    "peak_date": "2026-12-01T00:00:00.000Z"
+  },
+  {
+    "model_code": "001",
+    "total_plan": "25",
+    "max_daily_plan": 10,
+    "peak_date": "2026-12-03T00:00:00.000Z"
   },
   {
     "model_code": "002",
     "total_plan": "8",
     "max_daily_plan": 8,
-    "peak_dates": "2026-12-02"
+    "peak_date": "2026-12-02T00:00:00.000Z"
   }
 ]

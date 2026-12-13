@@ -2,19 +2,19 @@
   {
     "material_code": "BAT",
     "material_name": "Аккумулятор",
-    "quantity_on_hand": "26.000",
+    "stock_qty": "26.00",
     "unit": "шт"
   },
   {
     "material_code": "POL",
     "material_name": "Полимер",
-    "quantity_on_hand": "90.000",
+    "stock_qty": "90.00",
     "unit": "кг"
   },
   {
     "material_code": "WIRE",
     "material_name": "Провод",
-    "quantity_on_hand": "188.000",
+    "stock_qty": "188.00",
     "unit": "м"
   }
 ]

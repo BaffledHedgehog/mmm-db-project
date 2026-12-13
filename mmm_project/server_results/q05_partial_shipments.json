@@ -1,0 +1,32 @@
+[
+  {
+    "order_no": 7001,
+    "model_code": "001",
+    "ordered_qty": 10,
+    "shipped_on": "2026-12-02",
+    "shipment_no": 1001,
+    "batch_qty": 2,
+    "shipped_to_date": 2,
+    "remaining_qty": 8
+  },
+  {
+    "order_no": 7001,
+    "model_code": "001",
+    "ordered_qty": 10,
+    "shipped_on": "2026-12-02",
+    "shipment_no": 1002,
+    "batch_qty": 3,
+    "shipped_to_date": 5,
+    "remaining_qty": 5
+  },
+  {
+    "order_no": 7001,
+    "model_code": "002",
+    "ordered_qty": 4,
+    "shipped_on": null,
+    "shipment_no": null,
+    "batch_qty": 0,
+    "shipped_to_date": 0,
+    "remaining_qty": 4
+  }
+]

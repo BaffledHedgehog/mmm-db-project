@@ -1,0 +1,17 @@
+[
+  {
+    "model_code": "001",
+    "model_name": "Вездеход",
+    "stock_qty": 5
+  },
+  {
+    "model_code": "002",
+    "model_name": "Автомобиль",
+    "stock_qty": 3
+  },
+  {
+    "model_code": "003",
+    "model_name": "Поезд",
+    "stock_qty": 0
+  }
+]

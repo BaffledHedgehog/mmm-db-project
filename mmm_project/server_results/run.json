@@ -1,0 +1,217 @@
+{
+  "date": "2026-12-14",
+  "engine": "SQL College PostgreSQL",
+  "postgres_version": "PostgreSQL 16.15 (Debian 16.15-1.pgdg13+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+  "database_name": "db_training",
+  "user_name": "y_lyakhov",
+  "schema": "vaxge_0141",
+  "remote_execution": true,
+  "before": {
+    "stock": [
+      {
+        "model_code": "001",
+        "model_name": "Вездеход",
+        "stock_qty": 8
+      },
+      {
+        "model_code": "002",
+        "model_name": "Автомобиль",
+        "stock_qty": 3
+      },
+      {
+        "model_code": "003",
+        "model_name": "Поезд",
+        "stock_qty": 0
+      }
+    ],
+    "fulfillment": [
+      {
+        "model_code": "001",
+        "ordered_qty": 10,
+        "shipped_qty": 2,
+        "remaining_qty": 8
+      },
+      {
+        "model_code": "002",
+        "ordered_qty": 4,
+        "shipped_qty": 0,
+        "remaining_qty": 4
+      }
+    ],
+    "analytics": [
+      {
+        "order_no": 7001,
+        "outstanding_lines": 2,
+        "outstanding_units": 12
+      }
+    ]
+  },
+  "after": {
+    "stock": [
+      {
+        "model_code": "001",
+        "model_name": "Вездеход",
+        "stock_qty": 5
+      },
+      {
+        "model_code": "002",
+        "model_name": "Автомобиль",
+        "stock_qty": 3
+      },
+      {
+        "model_code": "003",
+        "model_name": "Поезд",
+        "stock_qty": 0
+      }
+    ],
+    "fulfillment": [
+      {
+        "model_code": "001",
+        "ordered_qty": 10,
+        "shipped_qty": 5,
+        "remaining_qty": 5
+      },
+      {
+        "model_code": "002",
+        "ordered_qty": 4,
+        "shipped_qty": 0,
+        "remaining_qty": 4
+      }
+    ],
+    "analytics": [
+      {
+        "order_no": 7001,
+        "outstanding_lines": 2,
+        "outstanding_units": 9
+      }
+    ]
+  },
+  "queries": {
+    "q01_material_stock.sql": {
+      "query": "SELECT material_code, material_name, stock_qty, unit\nFROM vaxge_0141.material\nORDER BY material_code;\n",
+      "rows": [
+        {
+          "material_code": "BAT",
+          "material_name": "Аккумулятор",
+          "stock_qty": 26.0,
+          "unit": "шт"
+        },
+        {
+          "material_code": "POL",
+          "material_name": "Полимер",
+          "stock_qty": 90.0,
+          "unit": "кг"
+        },
+        {
+          "material_code": "WIRE",
+          "material_name": "Провод",
+          "stock_qty": 188.0,
+          "unit": "м"
+        }
+      ]
+    },
+    "q02_finished_stock.sql": {
+      "query": "SELECT m.model_code, m.model_name, COUNT(v.serial_no) AS stock_qty\nFROM vaxge_0141.product_model m\nLEFT JOIN vaxge_0141.vehicle v\n    ON v.model_code = m.model_code AND v.in_stock = true\nWHERE m.in_catalog = true\nGROUP BY m.model_code, m.model_name\nORDER BY m.model_code;\n",
+      "rows": [
+        {
+          "model_code": "001",
+          "model_name": "Вездеход",
+          "stock_qty": 5
+        },
+        {
+          "model_code": "002",
+          "model_name": "Автомобиль",
+          "stock_qty": 3
+        },
+        {
+          "model_code": "003",
+          "model_name": "Поезд",
+          "stock_qty": 0
+        }
+      ]
+    },
+    "q03_daily_orders.sql": {
+      "query": "SELECT i.model_code,SUM(i.quantity) AS ordered_qty\nFROM vaxge_0141.customer_order o\nJOIN vaxge_0141.order_item i USING(order_no)\nWHERE o.registered_on=DATE '2026-12-01'\nGROUP BY i.model_code\nORDER BY i.model_code;\n",
+      "rows": [
+        {
+          "model_code": "001",
+          "ordered_qty": 16
+        },
+        {
+          "model_code": "002",
+          "ordered_qty": 4
+        }
+      ]
+    },
+    "q04_production_plan.sql": {
+      "query": "WITH daily AS (\n    SELECT model_code, plan_date, SUM(planned_qty) AS daily_qty\n    FROM vaxge_0141.production_plan\n    WHERE plan_date BETWEEN DATE '2026-12-01' AND DATE '2026-12-03'\n    GROUP BY model_code, plan_date\n), totals AS (\n    SELECT model_code, plan_date, daily_qty,\n           SUM(daily_qty) OVER (PARTITION BY model_code) AS total_plan,\n           MAX(daily_qty) OVER (PARTITION BY model_code) AS max_daily_plan\n    FROM daily\n)\nSELECT model_code, total_plan, max_daily_plan, plan_date AS peak_date\nFROM totals\nWHERE daily_qty = max_daily_plan\nORDER BY model_code, peak_date;\n",
+      "rows": [
+        {
+          "model_code": "001",
+          "total_plan": 25,
+          "max_daily_plan": 10,
+          "peak_date": "2026-12-01"
+        },
+        {
+          "model_code": "001",
+          "total_plan": 25,
+          "max_daily_plan": 10,
+          "peak_date": "2026-12-03"
+        },
+        {
+          "model_code": "002",
+          "total_plan": 8,
+          "max_daily_plan": 8,
+          "peak_date": "2026-12-02"
+        }
+      ]
+    },
+    "q05_partial_shipments.sql": {
+      "query": "WITH batches AS (\n    SELECT order_no, model_code, shipment_no, COUNT(*) AS batch_qty\n    FROM vaxge_0141.shipment_vehicle\n    GROUP BY order_no, model_code, shipment_no\n), detail AS (\n    SELECT i.order_no, i.model_code, i.quantity AS ordered_qty,\n           s.shipped_on, b.shipment_no, COALESCE(b.batch_qty,0) AS batch_qty\n    FROM vaxge_0141.order_item i\n    LEFT JOIN batches b ON b.order_no = i.order_no AND b.model_code = i.model_code\n    LEFT JOIN vaxge_0141.shipment s ON s.shipment_no = b.shipment_no\n    WHERE i.order_no = 7001\n), progress AS (\n    SELECT *, SUM(batch_qty) OVER (\n        PARTITION BY order_no, model_code\n        ORDER BY shipped_on, shipment_no\n        ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW\n    ) AS shipped_to_date\n    FROM detail\n)\nSELECT order_no, model_code, ordered_qty, shipped_on, shipment_no,\n       batch_qty, shipped_to_date, ordered_qty - shipped_to_date AS remaining_qty\nFROM progress\nORDER BY model_code, shipped_on, shipment_no;\n",
+      "rows": [
+        {
+          "order_no": 7001,
+          "model_code": "001",
+          "ordered_qty": 10,
+          "shipped_on": "2026-12-02",
+          "shipment_no": 1001,
+          "batch_qty": 2,
+          "shipped_to_date": 2,
+          "remaining_qty": 8
+        },
+        {
+          "order_no": 7001,
+          "model_code": "001",
+          "ordered_qty": 10,
+          "shipped_on": "2026-12-02",
+          "shipment_no": 1002,
+          "batch_qty": 3,
+          "shipped_to_date": 5,
+          "remaining_qty": 5
+        },
+        {
+          "order_no": 7001,
+          "model_code": "002",
+          "ordered_qty": 4,
+          "shipped_on": null,
+          "shipment_no": null,
+          "batch_qty": 0,
+          "shipped_to_date": 0,
+          "remaining_qty": 4
+        }
+      ]
+    },
+    "q06_process_analytics.sql": {
+      "query": "WITH balance AS (\n    SELECT i.order_no, i.model_code, i.quantity - COUNT(s.serial_no) AS remaining_qty\n    FROM vaxge_0141.order_item i\n    LEFT JOIN vaxge_0141.shipment_vehicle s\n        ON s.order_no = i.order_no AND s.model_code = i.model_code\n    WHERE i.order_no = 7001\n    GROUP BY i.order_no, i.model_code, i.quantity\n)\nSELECT order_no, COUNT(*) AS outstanding_lines, SUM(remaining_qty) AS outstanding_units\nFROM balance\nWHERE remaining_qty > 0\nGROUP BY order_no;\n",
+      "rows": [
+        {
+          "order_no": 7001,
+          "outstanding_lines": 2,
+          "outstanding_units": 9
+        }
+      ]
+    }
+  },
+  "checked_at": "2026-12-13T23:00:19.793233+00:00",
+  "demo_sql": "-- По позиции осталось 8 изделий, на складе есть 8. Отгружаем еще 3.\nINSERT INTO vaxge_0141.shipment VALUES (1002,7001,DATE '2026-12-02');\nINSERT INTO vaxge_0141.shipment_vehicle VALUES\n('001','TR-0003',1002,7001),('001','TR-0004',1002,7001),('001','TR-0005',1002,7001);\nUPDATE vaxge_0141.vehicle SET in_stock = false\nWHERE model_code = '001' AND serial_no IN ('TR-0003','TR-0004','TR-0005');\n"
+}

@@ -1,5 +1,7 @@
-SELECT p.model_code,p.model_name,s.quantity_on_hand
-FROM mmm_local.product_model p
-JOIN mmm_local.finished_stock s USING(model_code)
-WHERE p.catalog_flg
-ORDER BY p.model_code;
+SELECT m.model_code, m.model_name, COUNT(v.serial_no) AS stock_qty
+FROM mmm_local.product_model m
+LEFT JOIN mmm_local.vehicle v
+    ON v.model_code = m.model_code AND v.in_stock = true
+WHERE m.in_catalog = true
+GROUP BY m.model_code, m.model_name
+ORDER BY m.model_code;

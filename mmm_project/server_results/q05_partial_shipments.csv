@@ -1,0 +1,4 @@
+﻿order_no,model_code,ordered_qty,shipped_on,shipment_no,batch_qty,shipped_to_date,remaining_qty
+7001,001,10,2026-12-02,1001,2,2,8
+7001,001,10,2026-12-02,1002,3,5,5
+7001,002,4,,,0,0,4

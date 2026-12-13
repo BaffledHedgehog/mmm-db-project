@@ -1,7 +1,12 @@
--- How many order lines still await shipment, and how many units remain?
-SELECT order_no,
-       COUNT(*) FILTER(WHERE remaining_qty > 0) AS outstanding_lines,
-       SUM(remaining_qty) AS outstanding_units
-FROM mmm_local.order_fulfillment
-WHERE order_no=7001
+WITH balance AS (
+    SELECT i.order_no, i.model_code, i.quantity - COUNT(s.serial_no) AS remaining_qty
+    FROM mmm_local.order_item i
+    LEFT JOIN mmm_local.shipment_vehicle s
+        ON s.order_no = i.order_no AND s.model_code = i.model_code
+    WHERE i.order_no = 7001
+    GROUP BY i.order_no, i.model_code, i.quantity
+)
+SELECT order_no, COUNT(*) AS outstanding_lines, SUM(remaining_qty) AS outstanding_units
+FROM balance
+WHERE remaining_qty > 0
 GROUP BY order_no;

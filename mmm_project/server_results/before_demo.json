@@ -1,0 +1,40 @@
+{
+  "stock": [
+    {
+      "model_code": "001",
+      "model_name": "Вездеход",
+      "stock_qty": 8
+    },
+    {
+      "model_code": "002",
+      "model_name": "Автомобиль",
+      "stock_qty": 3
+    },
+    {
+      "model_code": "003",
+      "model_name": "Поезд",
+      "stock_qty": 0
+    }
+  ],
+  "fulfillment": [
+    {
+      "model_code": "001",
+      "ordered_qty": 10,
+      "shipped_qty": 2,
+      "remaining_qty": 8
+    },
+    {
+      "model_code": "002",
+      "ordered_qty": 4,
+      "shipped_qty": 0,
+      "remaining_qty": 4
+    }
+  ],
+  "analytics": [
+    {
+      "order_no": 7001,
+      "outstanding_lines": 2,
+      "outstanding_units": 12
+    }
+  ]
+}

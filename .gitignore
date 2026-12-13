@@ -11,3 +11,4 @@ cookie*
 *credentials*.json
 for_server/
 *.log
+.private/

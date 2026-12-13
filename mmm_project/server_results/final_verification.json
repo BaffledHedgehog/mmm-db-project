@@ -1,0 +1,17 @@
+{
+  "table_count": 17,
+  "functions": [],
+  "triggers": [],
+  "member_access": [
+    {
+      "user_name": "v_beliaev",
+      "schema_access": true,
+      "table_access": true
+    },
+    {
+      "user_name": "ar_kolesnikov",
+      "schema_access": true,
+      "table_access": true
+    }
+  ]
+}
