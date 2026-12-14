@@ -50,6 +50,15 @@ node run_mmm.mjs
 Проверка создает отдельную БД в памяти. На учебный сервер она не обращается.
 Проходят 14 проверок данных, запросов и ограничений.
 
+Проверка кодировки, документов и архивов:
+
+```powershell
+python -m pip install -r requirements.txt
+python check_encoding.py
+```
+
+Описание GitHub хранится в `repository.json`. Его сохраняем через `python github_metadata.py --fix`.
+
 Для пересборки записки:
 
 ```powershell
