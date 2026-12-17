@@ -26,7 +26,7 @@ def main():
         return
     nb=json.loads((PROJ/'project_MMM_server.ipynb').read_text(encoding='utf-8'))
     paths=[]
-    for name in names+['MMM_AVY_team.ipynb']:
+    for name in names+['MMM_AVY_team.ipynb','project_MMM_server.ipynb']:
         path=COURSE+'/'+name;url=BASE+'/lab/api/files/'+quote(path)
         r=client.session.get(url,timeout=30)
         headers={}
