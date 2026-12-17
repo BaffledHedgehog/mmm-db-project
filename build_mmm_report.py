@@ -89,6 +89,7 @@ def main():
     nb=nbformat.v4.new_notebook(metadata={'sqlcollege_schema':RUN['schema'],'results_source':'SQL College PostgreSQL 16.15'})
     nb.cells=[nbformat.v4.new_markdown_cell('# MMM, AVY-team\n\nСхема `'+RUN['schema']+'`. Таблицы и данные уже загружены. Для просмотра результатов запускаем ячейки SELECT. DDL и INSERT повторно не запускаем.'),nbformat.v4.new_code_cell(bootstrap)]
     nb.cells[0].source += '\n\n' + ', '.join(m['name'] for m in TEAM['members'])
+    nb.cells[0].source += '\n\n' + TEAM['contribution']
     for kind,label in [('conceptual','Концептуальная модель'),('logical','Логическая модель')]:
         link=TEAM.get('diagrams',{}).get(kind,{}).get('url')
         if link:nb.cells[0].source += '\n\n['+label+']('+link+')'
@@ -100,8 +101,9 @@ def main():
         nb.cells.append(nbformat.v4.new_markdown_cell('## '+TITLES[i]+'\n\n'+EXPLANATIONS[i]))
         c=nbformat.v4.new_code_cell('%%sql_query connect=postgres\n'+record['query'])
         c.outputs=[nbformat.v4.new_output('display_data',data={'text/html':table_html(record['rows']),'text/plain':table_md(record['rows'])})];nb.cells.append(c)
-    nbformat.validate(nb);nbformat.write(nb,PROJ/'project_MMM_local.ipynb')
-    nbformat.write(nb,PROJ/'project_MMM_server.ipynb')
+    nbformat.validate(nb)
+    for name in ['project_MMM_local.ipynb','project_MMM_server.ipynb']:
+        with (PROJ/name).open('w',encoding='utf-8',newline='\n') as handle:nbformat.write(nb,handle)
     combined='CREATE SCHEMA mmm_local;\n'+''.join((PROJ/f).read_text(encoding='utf-8') for f in ['01_schema.sql','02_seed_before_demo.sql','03_demo_second_shipment.sql'])
     (PROJ/'all_in_one_local.sql').write_text(combined.rstrip()+'\n',encoding='utf-8',newline='\n')
     print('Built report and server notebook: 17 tables, 6 queries.')
