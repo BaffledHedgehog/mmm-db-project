@@ -4,12 +4,22 @@
   "triggers": [],
   "member_access": [
     {
-      "user_name": "v_beliaev",
+      "user_name": "y_lyakhov",
       "schema_access": true,
       "table_access": true
     },
     {
       "user_name": "ar_kolesnikov",
+      "schema_access": true,
+      "table_access": true
+    },
+    {
+      "user_name": "v_beliaev",
+      "schema_access": true,
+      "table_access": true
+    },
+    {
+      "user_name": "s_suvorov",
       "schema_access": true,
       "table_access": true
     }
