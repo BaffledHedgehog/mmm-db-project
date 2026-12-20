@@ -1,0 +1,64 @@
+{
+  "checked_at": "2026-12-20T18:42:17.449050+00:00",
+  "queries": [
+    {
+      "file": "q01_material_stock.sql",
+      "row_count": 3,
+      "matches_saved_result": true
+    },
+    {
+      "file": "q02_finished_stock.sql",
+      "row_count": 3,
+      "matches_saved_result": true
+    },
+    {
+      "file": "q03_daily_orders.sql",
+      "row_count": 2,
+      "matches_saved_result": true
+    },
+    {
+      "file": "q04_production_plan.sql",
+      "row_count": 3,
+      "matches_saved_result": true
+    },
+    {
+      "file": "q05_partial_shipments.sql",
+      "row_count": 3,
+      "matches_saved_result": true
+    },
+    {
+      "file": "q06_process_analytics.sql",
+      "row_count": 1,
+      "matches_saved_result": true
+    }
+  ],
+  "table_count": 17,
+  "member_access": [
+    {
+      "user_name": "ar_kolesnikov",
+      "schema_access": true,
+      "table_access": true
+    },
+    {
+      "user_name": "v_beliaev",
+      "schema_access": true,
+      "table_access": true
+    },
+    {
+      "user_name": "y_lyakhov",
+      "schema_access": true,
+      "table_access": true
+    },
+    {
+      "user_name": "s_suvorov",
+      "schema_access": true,
+      "table_access": true
+    },
+    {
+      "user_name": "n_bashirov",
+      "schema_access": true,
+      "table_access": true
+    }
+  ],
+  "data_unchanged": true
+}

@@ -1,0 +1,57 @@
+{
+  "course_launch": "dbsql_an_onl_26_fall",
+  "material_id": "cu_sql_team_project_01",
+  "verified_at": "2026-12-20T18:43:02.720702+00:00",
+  "project_submitted": true,
+  "submission_id": "3882aebf-1871-4255-b178-5ede95de1aed",
+  "team_id": "826eeede-13ab-4bf5-ad69-6a224552b2c1",
+  "team_name": "AVY-team",
+  "submitted_by": "y.lyakhov@innopolis.university",
+  "submitted_at": "2026-12-20T18:42:50.138668+00:00",
+  "version": 1,
+  "members": [
+    "ar.kolesnikov@innopolis.university",
+    "n.bashirov@innopolis.university",
+    "s.suvorov@innopolis.university",
+    "v.beliaev@innopolis.university",
+    "y.lyakhov@innopolis.university"
+  ],
+  "files": [
+    {
+      "id": "7cbd08fc-3cc8-43ab-8421-2f9b85b9ee2c",
+      "name": "AVY_team_MMM.docx",
+      "size_bytes": 364769,
+      "sha256": "511375ddf36b8e05205666dc683126d41dc7e094d5689b6330de838ec5e60b8d",
+      "download_matches_local": true
+    },
+    {
+      "id": "b6f83597-9f8e-4e75-be2e-2113e8a70fe9",
+      "name": "AVY_team_MMM.pdf",
+      "size_bytes": 199658,
+      "sha256": "d0cc094b0b393bc01b0044a69dee744db98ebeee5324149795bfd00686c0cb1a",
+      "download_matches_local": true
+    },
+    {
+      "id": "5dffbdd5-bfd6-48f2-a2f4-a2446e423a12",
+      "name": "conceptual.pdf",
+      "size_bytes": 29539,
+      "sha256": "ba2ad83d91a970fa69057dd5dbb87dec4710c881aae80bdc249865156d9620e7",
+      "download_matches_local": true
+    },
+    {
+      "id": "a31cf421-96a1-4df7-8e50-978b1e593ac1",
+      "name": "logical.pdf",
+      "size_bytes": 48698,
+      "sha256": "d770259e1b92cfb9e6d2781c146e47e1975e18b398e6ec3c3da5abceeba592a3",
+      "download_matches_local": true
+    },
+    {
+      "id": "7bfb66a0-4783-41d4-948b-540ae68fc953",
+      "name": "MMM_SQL.zip",
+      "size_bytes": 6691,
+      "sha256": "985acdc308859583b5be1e22846dc3d4e5ae0142e179384b6121540adbd65aa4",
+      "download_matches_local": true
+    }
+  ],
+  "reviewed": false
+}

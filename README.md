@@ -14,6 +14,8 @@
 - В Drive с редактированием по ссылке: [концептуальная](https://drive.google.com/file/d/1BLXPeQ3cZV-63glLFvp4vhaE8OPu4_NN/view), [логическая](https://drive.google.com/file/d/1HRNScFMIRUWvYJiggFqtt7T2Zq4NQaw3/view). Выбрать "Открыть с помощью draw.io".
 - [ТЗ преподавателя](sources/Домашнее_задание_по_проектированию_БД_MMM.docx).
 - [Сценарий видео](mmm_project/demo_script.txt).
+- [Видео проекта](https://disk.yandex.ru/i/aM_gp-i2z1uP1g). Просмотр по ссылке без входа.
+- [Комплект для сдачи](AVY_team_MMM_ready.zip).
 
 ## Учебный сервер
 
@@ -69,9 +71,13 @@ python render_report.py
 python build_mmm_report.py
 ```
 
-## Что осталось
+## Сдача
 
-Записать видео по сценарию, добавить ссылку в `team.json` и пересобрать записку.
-После проверки файлов сдать один комплект через страницу командного проекта.
+Проект сдан от AVY-team 20 декабря 2026 года в 21:42 МСК, версия 1.
+На SQL College приняты записка в DOCX и PDF, две диаграммы в PDF и архив SQL.
+Видео указано в записке. Статус: ожидает проверки.
+
+[Страница сдачи](https://sql.college/lab/xlms/project_activity?course_launch=dbsql_an_onl_26_fall&material_id=cu_sql_team_project_01).
+Подтверждение и контрольные суммы принятых файлов: [project_submission_receipt.json](mmm_project/server_results/project_submission_receipt.json).
 
 Пароли и куки в репозитории не хранятся. Файл ТЗ сохранен в исходном виде.
