@@ -5,9 +5,10 @@
     {"name": "Арсений Колесников", "email": "ar.kolesnikov@innopolis.university", "github": "Ar2rito", "work": "Модель данных и ограничения"},
     {"name": "Владимир Беляев", "email": "v.beliaev@innopolis.university", "github": "Amon-s1lver", "work": "Данные и запросы по остаткам"},
     {"name": "Ярослав Ляхов", "email": "y.lyakhov@innopolis.university", "github": "BaffledHedgehog", "work": "Отгрузка и запросы по заказам"},
-    {"name": "Степан Суворов", "email": "s.suvorov@innopolis.university", "github": "suvorovstepan3215-dev", "work": "Проверка результатов и записка"}
+    {"name": "Степан Суворов", "email": "s.suvorov@innopolis.university", "github": "suvorovstepan3215-dev", "work": "Записка и сценарий видео"},
+    {"name": "Нияз Баширов", "email": "n.bashirov@innopolis.university", "github": "Relator-001", "work": "Проверка запросов и ограничений"}
   ],
-  "contribution": "Работали вместе, вклад каждого примерно 25%.",
+  "contribution": "Работали вместе, вклад каждого примерно 20%.",
   "video_url": null,
   "diagrams": {
     "conceptual": {"id":"1BLXPeQ3cZV-63glLFvp4vhaE8OPu4_NN","url":"https://drive.google.com/file/d/1BLXPeQ3cZV-63glLFvp4vhaE8OPu4_NN/view?usp=drivesdk","access":"anyone_with_link_writer"},

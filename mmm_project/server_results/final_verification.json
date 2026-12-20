@@ -4,11 +4,6 @@
   "triggers": [],
   "member_access": [
     {
-      "user_name": "y_lyakhov",
-      "schema_access": true,
-      "table_access": true
-    },
-    {
       "user_name": "ar_kolesnikov",
       "schema_access": true,
       "table_access": true
@@ -19,7 +14,17 @@
       "table_access": true
     },
     {
+      "user_name": "y_lyakhov",
+      "schema_access": true,
+      "table_access": true
+    },
+    {
       "user_name": "s_suvorov",
+      "schema_access": true,
+      "table_access": true
+    },
+    {
+      "user_name": "n_bashirov",
       "schema_access": true,
       "table_access": true
     }
