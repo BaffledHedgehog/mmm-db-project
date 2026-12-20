@@ -4,6 +4,7 @@ import json
 import re
 from pathlib import Path
 import nbformat
+from prepare_video_notebook import add_video_cells
 from docx import Document
 from docx.shared import Inches, Pt
 
@@ -101,6 +102,7 @@ def main():
         nb.cells.append(nbformat.v4.new_markdown_cell('## '+TITLES[i]+'\n\n'+EXPLANATIONS[i]))
         c=nbformat.v4.new_code_cell('%%sql_query connect=postgres\n'+record['query'])
         c.outputs=[nbformat.v4.new_output('display_data',data={'text/html':table_html(record['rows']),'text/plain':table_md(record['rows'])})];nb.cells.append(c)
+    nb=add_video_cells(nb)
     nbformat.validate(nb)
     for name in ['project_MMM_local.ipynb','project_MMM_server.ipynb']:
         with (PROJ/name).open('w',encoding='utf-8',newline='\n') as handle:nbformat.write(nb,handle)
