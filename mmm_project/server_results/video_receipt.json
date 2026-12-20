@@ -1,8 +1,31 @@
 {
   "name": "AVY_team_MMM.mp4",
-  "size": 18326425,
-  "sha256": "1248680be2d08faeaaeb47fced0884ca355d74a485a96d1cfaff216c5c412e6d",
+  "size": 18319387,
+  "sha256": "4401f6a18a78c06580b5e57b5f134d9384cbed43063e193ccc26e042bfbeb8b4",
   "media_type": "video",
   "mime_type": "video/mp4",
-  "public_url": "https://yadi.sk/i/aM_gp-i2z1uP1g"
+  "public_url": "https://yadi.sk/i/aM_gp-i2z1uP1g",
+  "project_url": "https://disk.yandex.ru/i/aM_gp-i2z1uP1g",
+  "verified_at": "2026-12-20T18:46:33.790686+00:00",
+  "duration_seconds": 286,
+  "removed_voice_seconds": [
+    [
+      139.8,
+      140.23
+    ],
+    [
+      158.68,
+      159.2
+    ]
+  ],
+  "previous_sha256": "1248680be2d08faeaaeb47fced0884ca355d74a485a96d1cfaff216c5c412e6d",
+  "public_link_unchanged": true,
+  "music_order": [
+    "long",
+    "short",
+    "short",
+    "long",
+    "short",
+    "short"
+  ]
 }
